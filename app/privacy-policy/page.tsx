@@ -4,6 +4,9 @@ export const metadata: Metadata = {
   title: "Privacy Policy | Colorado BPS",
   description:
     "Privacy Policy for Colorado Building Performance Standard resource website operated by Vert Energy Group.",
+  alternates: {
+    canonical: "https://coloradobps.com/privacy-policy",
+  },
 }
 
 export default function PrivacyPolicy() {

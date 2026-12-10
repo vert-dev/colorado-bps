@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     title: "About Vert Energy Group | Colorado BPS Experts",
     description:
       "16 years of building performance compliance expertise. Inc 5000 company. Energy Star Partner. VertPro platform serves 10,000+ properties.",
-    url: "https://co-bps.com/about",
+    url: "https://coloradobps.com/about",
     images: [
       {
         url: "/images/vert-energy-group-official-logo.png",
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     ],
   },
   alternates: {
-    canonical: "https://co-bps.com/about",
+    canonical: "https://coloradobps.com/about",
   },
 }
 

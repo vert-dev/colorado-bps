@@ -3,6 +3,9 @@ import type { Metadata } from "next"
 export const metadata: Metadata = {
   title: "Accessibility Statement | Colorado BPS",
   description: "Accessibility statement for Colorado Building Performance Standard resource website.",
+  alternates: {
+    canonical: "https://coloradobps.com/accessibility",
+  },
 }
 
 export default function Accessibility() {

@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     title: "Colorado BPS Compliance Packages | Energy Audits & Pathway Selection",
     description:
       "Colorado BPS (HB 21-1286) compliance packages for buildings ≥50k sq ft. Energy audits, 3 pathway options. Annual benchmarking due November 1.",
-    url: "https://co-bps.com/pricing",
+    url: "https://coloradobps.com/pricing",
     images: [
       {
         url: "/images/colorado-bps-logo.png",
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     ],
   },
   alternates: {
-    canonical: "https://co-bps.com/pricing",
+    canonical: "https://coloradobps.com/pricing",
   },
 }
 

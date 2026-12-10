@@ -10,7 +10,7 @@ import CBPSChatbot from "@/components/cbps-chatbot"; // Added import for CBPSCha
 import { Suspense } from "react";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://co-bps.com"),
+  metadataBase: new URL("https://coloradobps.com"),
   title:
     "Colorado BPS Compliance Help | Building Performance Standard Expert Services",
   description:
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://co-bps.com",
+    url: "https://coloradobps.com",
     siteName: "Colorado BPS Help Desk",
     title:
       "Colorado BPS Compliance Help | Building Performance Standard",
@@ -73,9 +73,8 @@ export const metadata: Metadata = {
       "Expert Colorado Building Performance Standard (HB 21-1286) compliance services. Annual November 1 benchmarking deadline. Buildings ≥50k sq ft.",
     images: ["/images/colorado-bps-logo.png"],
   },
-  alternates: {
-    canonical: "https://co-bps.com",
-  },
+  // No site-wide canonical here: a page inherits this metadata, so a canonical in the layout pointed every page without its own at the home page.
+  // Each indexable page sets its own canonical (app/page.tsx, about, pricing, accessibility, privacy-policy, terms-of-service).
   generator: "v0.app",
   icons: {
     icon: [
@@ -104,7 +103,7 @@ export default function RootLayout({
               name: "Colorado BPS Help Desk",
               description:
                 "Expert Colorado Building Performance Standard (HB 21-1286) compliance services",
-              url: "https://co-bps.com",
+              url: "https://coloradobps.com",
               telephone: "(206) 309-3936",
               areaServed: {
                 "@type": "State",

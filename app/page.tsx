@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     title: "Colorado BPS Help Desk | Building Performance Standard Compliance",
     description:
       "Expert Colorado BPS (HB 21-1286) compliance help. Annual benchmarking report and fee due November 1. Buildings ≥50k sqft. 3 compliance pathways available.",
-    url: "https://co-bps.com",
+    url: "https://coloradobps.com",
     images: [
       {
         url: "/images/colorado-bps-logo.png",
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     ],
   },
   alternates: {
-    canonical: "https://co-bps.com",
+    canonical: "https://coloradobps.com",
   },
 }
 
@@ -130,7 +130,7 @@ export default function HomePage() {
             },
             provider: {
               "@type": "Organization",
-              name: "co-bps.com",
+              name: "coloradobps.com",
             },
           }),
         }}
