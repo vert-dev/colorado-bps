@@ -60,7 +60,7 @@ export default function WebinarSignupModal({ isOpen, onClose }: WebinarSignupMod
       }
     } catch (error) {
       console.error("[v0] Error submitting webinar signup:", error)
-      alert("There was an error with your registration. Please try again or call (206) 593-4243.")
+      alert("There was an error with your registration. Please try again or call (720) 778-9946.")
     }
   }
 

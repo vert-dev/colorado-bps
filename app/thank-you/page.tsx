@@ -60,11 +60,11 @@ export default function ThankYouPage() {
             <h3 className="font-semibold text-slate-800 mb-3">Need Immediate Assistance?</h3>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a
-                href="tel:+12065934243"
+                href="tel:+17207789946"
                 className="flex items-center justify-center gap-2 text-colorado-blue-500 hover:text-colorado-blue-600 font-medium"
               >
                 <Phone className="w-4 h-4" />
-                (206) 593-4243
+                (720) 778-9946
               </a>
               <BookCallButton
                 variant="ghost"
@@ -100,7 +100,7 @@ export default function ThankYouPage() {
               url: "https://coloradobps.com/thank-you",
               mainEntity: {
                 "@type": "ContactPoint",
-                telephone: "+1-206-593-4243",
+                telephone: "+1-720-778-9946",
                 contactType: "Customer Service",
                 areaServed: "Colorado",
                 availableLanguage: "English",

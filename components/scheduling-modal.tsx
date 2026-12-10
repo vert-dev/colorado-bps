@@ -76,7 +76,7 @@ const SchedulingModal = ({ isOpen, onClose }: SchedulingModalProps) => {
       }
     } catch (error) {
       console.error("[v0] Error submitting scheduling form:", error)
-      alert("There was an error scheduling your assessment. Please try again or call (206) 593-4243.")
+      alert("There was an error scheduling your assessment. Please try again or call (720) 778-9946.")
     }
   }
 

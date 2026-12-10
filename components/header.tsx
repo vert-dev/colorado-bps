@@ -28,11 +28,11 @@ export default function Header() {
 
         <div className="flex items-center">
           <a
-            href="tel:+12063093936"
+            href="tel:+17207789946"
             className="flex items-center space-x-2 text-lg font-bold text-colorado-blue-600 hover:text-colorado-blue-700 transition-colors"
           >
             <Phone className="h-5 w-5" />
-            <span>(206) 309-3936 </span>
+            <span>(720) 778-9946 </span>
           </a>
         </div>
       </div>
