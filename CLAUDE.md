@@ -10,7 +10,7 @@ pathway, and schedule consultations. The codebase was originally a Washington CB
 and is now in active migration to Colorado BPS — leftover Washington/Oregon language may still appear and should be
 treated as bugs.
 
-**Live URL**: https://co-bps.com (Colorado BPS)
+**Live URL**: https://coloradobps.com (Colorado BPS; the older co-bps.com no longer resolves)
 
 ## Development Commands
 

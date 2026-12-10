@@ -4,6 +4,9 @@ export const metadata: Metadata = {
   title: "Terms of Service | Colorado BPS",
   description:
     "Terms of Service for Colorado Building Performance Standard resource website operated by Vert Energy Group.",
+  alternates: {
+    canonical: "https://coloradobps.com/terms-of-service",
+  },
 }
 
 export default function TermsOfService() {

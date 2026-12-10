@@ -24,10 +24,10 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Thank You | CBPS Compliance Inquiry Received",
     description: "We'll contact you within 24 hours with your custom CBPS assessment and compliance roadmap.",
-    url: "https://co-bps.com/thank-you",
+    url: "https://coloradobps.com/thank-you",
   },
   alternates: {
-    canonical: "https://co-bps.com/thank-you",
+    canonical: "https://coloradobps.com/thank-you",
   },
 }
 
@@ -97,7 +97,7 @@ export default function ThankYouPage() {
               "@type": "WebPage",
               name: "CBPS Compliance Inquiry Confirmation",
               description: "Confirmation page for Colorado BPS compliance inquiry submission",
-              url: "https://co-bps.com/thank-you",
+              url: "https://coloradobps.com/thank-you",
               mainEntity: {
                 "@type": "ContactPoint",
                 telephone: "+1-206-593-4243",

@@ -7,6 +7,9 @@ export const metadata: Metadata = {
     index: false,
     follow: false,
   },
+  alternates: {
+    canonical: "https://coloradobps.com/resources/webinar-signup",
+  },
 }
 
 export default function WebinarSignupPage() {
