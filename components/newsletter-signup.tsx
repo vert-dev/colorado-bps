@@ -56,7 +56,7 @@ export default function NewsletterSignup() {
       setIsLoading(false)
       toast({
         title: "Subscription failed",
-        description: "Please try again or call (206) 593-4243.",
+        description: "Please try again or call (720) 778-9946.",
         variant: "destructive",
       })
     }

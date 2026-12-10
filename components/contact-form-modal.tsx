@@ -322,7 +322,7 @@ function ContactFormModal({ isOpen, onClose, selectedPackage }: ContactFormModal
           })
         }
 
-        alert("There was an error submitting your request. Please try again or call (206) 593-4243.")
+        alert("There was an error submitting your request. Please try again or call (720) 778-9946.")
       }
     } catch (error) {
       console.error("[v0] Error sending to Zapier:", error)
@@ -336,7 +336,7 @@ function ContactFormModal({ isOpen, onClose, selectedPackage }: ContactFormModal
         })
       }
 
-      alert("There was an error submitting your request. Please try again or call (206) 593-4243.")
+      alert("There was an error submitting your request. Please try again or call (720) 778-9946.")
     }
 
     setIsSubmitting(false)

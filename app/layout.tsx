@@ -104,7 +104,7 @@ export default function RootLayout({
               description:
                 "Expert Colorado Building Performance Standard (HB 21-1286) compliance services",
               url: "https://coloradobps.com",
-              telephone: "(206) 309-3936",
+              telephone: "(720) 778-9946",
               areaServed: {
                 "@type": "State",
                 name: "Colorado",
