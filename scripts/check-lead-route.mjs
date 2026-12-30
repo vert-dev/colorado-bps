@@ -2,6 +2,7 @@
 // this machine. Run: npm run check:lead-route
 import assert from "node:assert/strict"
 import { POST } from "../app/api/lead/route.ts"
+import { sendLead } from "../lib/send-lead.ts"
 
 const VERTBUILD = "https://api.vertbuild.ai/api/leads/webhooks/state-bps/colorado"
 const ZAPIER = "https://hooks.zapier.com/hooks/catch/885017/uswjibw/"
@@ -20,6 +21,19 @@ async function submit(fields, { on = true, token = "t", vertbuild = saved } = {}
   const body = new FormData()
   for (const [k, v] of Object.entries(fields)) body.append(k, v)
   const response = await POST(new Request("http://localhost/api/lead", { method: "POST", body }))
+  return { status: response.status, urls: calls.map((c) => c.url), calls }
+}
+
+/** The browser side: what a form sends when /api/lead answers with `route`. */
+async function submitInBrowser(route) {
+  const calls = []
+  globalThis.fetch = async (url, init) => {
+    calls.push({ url, body: Object.fromEntries(init.body) })
+    return url === ZAPIER ? Response.json({ status: "success" }) : route()
+  }
+  const body = new FormData()
+  for (const [k, v] of Object.entries(contact)) body.append(k, v)
+  const response = await sendLead(body)
   return { status: response.status, urls: calls.map((c) => c.url), calls }
 }
 
@@ -66,6 +80,23 @@ const checks = {
   "VertBuild is down: Zapier gets the lead": async () => {
     const r = await submit(contact, { vertbuild: () => { throw new Error("connection refused") } })
     assert.deepEqual([r.status, r.urls], [200, [VERTBUILD, VERTBUILD, ZAPIER]])
+  },
+  "browser: /api/lead works or rejects, nothing goes to Zapier directly": async () => {
+    for (const status of [200, 400]) {
+      const r = await submitInBrowser(() => Response.json({}, { status }))
+      assert.deepEqual([r.status, r.urls], [status, ["/api/lead"]])
+    }
+  },
+  "browser: /api/lead is down, missing or failing: the same form goes to Zapier": async () => {
+    const failures = [
+      () => { throw new TypeError("Failed to fetch") },
+      ...[403, 404, 500, 502, 504].map((status) => () => new Response("", { status })),
+    ]
+    for (const fail of failures) {
+      const r = await submitInBrowser(fail)
+      assert.deepEqual([r.status, r.urls], [200, ["/api/lead", ZAPIER]])
+      assert.deepEqual(r.calls[1].body, contact)
+    }
   },
   "no email: rejected, sent nowhere": async () => {
     const r = await submit({ name: "x" })

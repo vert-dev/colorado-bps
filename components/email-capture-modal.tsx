@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Download, CheckCircle } from "lucide-react"
+import { sendLead } from "@/lib/send-lead"
 
 interface EmailCaptureModalProps {
   isOpen: boolean
@@ -54,10 +55,7 @@ export default function EmailCaptureModal({
       formDataToSend.append("resource_url", downloadUrl)
       formDataToSend.append("timestamp", new Date().toISOString())
 
-      const response = await fetch("/api/lead", {
-        method: "POST",
-        body: formDataToSend,
-      })
+      const response = await sendLead(formDataToSend)
 
       if (response.ok) {
         if (typeof window !== "undefined" && window.dataLayer) {

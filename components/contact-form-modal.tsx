@@ -10,6 +10,7 @@ import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { getStoredUTMParams } from "@/lib/utm-utils"
+import { sendLead } from "@/lib/send-lead"
 
 declare global {
   interface Window {
@@ -235,10 +236,7 @@ function ContactFormModal({ isOpen, onClose, selectedPackage }: ContactFormModal
         }
       })
 
-      const response = await fetch("/api/lead", {
-        method: "POST",
-        body: formDataToSend,
-      })
+      const response = await sendLead(formDataToSend)
 
       if (response.ok) {
         console.log("[v0] Successfully sent to Zapier")

@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { Calendar, Clock, Users } from "lucide-react"
+import { sendLead } from "@/lib/send-lead"
 
 interface WebinarSignupModalProps {
   isOpen: boolean
@@ -42,10 +43,7 @@ export default function WebinarSignupModal({ isOpen, onClose }: WebinarSignupMod
       formDataToSend.append("form_type", "webinar_signup")
       formDataToSend.append("timestamp", new Date().toISOString())
 
-      const response = await fetch("/api/lead", {
-        method: "POST",
-        body: formDataToSend,
-      })
+      const response = await sendLead(formDataToSend)
 
       if (response.ok) {
         if (typeof window !== "undefined" && window.dataLayer) {
