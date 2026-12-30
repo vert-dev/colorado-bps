@@ -14,10 +14,10 @@ const vertbuildLeadUrl = () =>
 type Lead = Record<string, string>
 
 // Only the contact form sends a building count. Zap 331955426 makes a HubSpot deal
-// only when there is one; VertBuild makes a deal for every submission, and that
-// deal starts the L0 client email sequence. Sending the other forms (newsletter,
-// webinar, email capture, scheduling) to VertBuild would start new client emails,
-// so they stay on Zapier until that is approved (vertbuild-monorepo#21351).
+// only when there is one; VertBuild makes one either way, and a new deal can start
+// the L0 client email sequence. Sending the other forms (webinar, email capture,
+// newsletter, scheduling) to VertBuild could start new client emails, so they stay
+// on Zapier until that is approved (vertbuild-monorepo#21351).
 const hasBuildingCount = (lead: Lead) => Number(lead.numberOfBuildings) >= 1
 
 // Switch: LEAD_FORWARD_TARGET=vertbuild plus AUTOMATION_API_TOKEN. Anything else
@@ -36,23 +36,34 @@ function post(url: string, lead: Lead, headers: Record<string, string> = {}) {
     method: "POST",
     headers: { "Content-Type": "application/json", ...headers },
     body: JSON.stringify(lead),
-    signal: AbortSignal.timeout(15_000),
+    signal: AbortSignal.timeout(6_000),
   })
 }
 
 /**
  * True once VertBuild has saved the lead. It answers 200 even when it refuses one
- * (`accepted: false`), so the status alone is not proof. Throws on a timeout or
- * network error: the lead may already be saved, so the caller must not also send
- * it to Zapier. Sending the form again is safe, VertBuild keeps one row per email.
+ * (`accepted: false`), so the status alone is not proof. No clear answer (timeout,
+ * outage, 5xx) gets one retry, which is safe: VertBuild keeps one row per email a
+ * day. If that fails too, the caller uses Zapier. A rare duplicate can be cleaned
+ * up; a lost lead cannot.
  */
 async function sendToVertbuild(lead: Lead): Promise<boolean> {
-  const response = await post(vertbuildLeadUrl(), lead, {
-    "x-automation-token": process.env.AUTOMATION_API_TOKEN as string,
-  })
-  const result = await response.json().catch(() => null)
-  if (response.ok && result?.accepted === true) return true
-  console.error("VertBuild did not accept the lead, sending it to Zapier:", response.status, result?.reason)
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    try {
+      const response = await post(vertbuildLeadUrl(), lead, {
+        "x-automation-token": process.env.AUTOMATION_API_TOKEN as string,
+      })
+      if (response.status < 500) {
+        const result = await response.json()
+        if (response.ok && result.accepted === true) return true
+        console.error("VertBuild refused the lead, sending it to Zapier:", response.status, result.reason)
+        return false
+      }
+      console.error(`VertBuild attempt ${attempt} failed:`, response.status)
+    } catch (error) {
+      console.error(`VertBuild attempt ${attempt} gave no answer:`, error)
+    }
+  }
   return false
 }
 

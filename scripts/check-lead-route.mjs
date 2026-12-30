@@ -48,12 +48,24 @@ const checks = {
     ),
   "VertBuild 401: Zapier gets the lead": async () =>
     assert.deepEqual(
-      (await submit(contact, { vertbuild: () => new Response("no", { status: 401 }) })).urls,
+      (await submit(contact, { vertbuild: () => Response.json({ message: "no" }, { status: 401 }) })).urls,
       [VERTBUILD, ZAPIER],
     ),
-  "VertBuild times out: visitor sees an error, Zapier is not also sent": async () => {
-    const r = await submit(contact, { vertbuild: () => { throw new Error("timeout") } })
-    assert.deepEqual([r.status, r.urls], [502, [VERTBUILD]])
+  "VertBuild fails once (timeout, 503, cut-off answer): one retry, then no Zapier": async () => {
+    const failures = [
+      () => { throw new Error("timeout") },
+      () => new Response("busy", { status: 503 }),
+      () => new Response('{"accepted":', { status: 200 }),
+    ]
+    for (const fail of failures) {
+      let n = 0
+      const r = await submit(contact, { vertbuild: () => (n++ ? saved() : fail()) })
+      assert.deepEqual([r.status, r.urls], [200, [VERTBUILD, VERTBUILD]])
+    }
+  },
+  "VertBuild is down: Zapier gets the lead": async () => {
+    const r = await submit(contact, { vertbuild: () => { throw new Error("connection refused") } })
+    assert.deepEqual([r.status, r.urls], [200, [VERTBUILD, VERTBUILD, ZAPIER]])
   },
   "no email: rejected, sent nowhere": async () => {
     const r = await submit({ name: "x" })
