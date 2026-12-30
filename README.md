@@ -31,7 +31,7 @@ Continue building your app on:
 
 ## Lead form submissions
 
-Every form posts to `/api/lead` (`app/api/lead/route.ts`), never to an outside address. The route sends each submission to one place:
+Every form posts to `/api/lead` (`app/api/lead/route.ts`) through `lib/send-lead.ts`. The route sends each submission to one place:
 
 | Submission | Switch off (default) | Switch on |
 |---|---|---|
@@ -50,5 +50,7 @@ The other forms stay on Zapier because VertBuild would create a HubSpot deal for
 **Undo:** remove `LEAD_FORWARD_TARGET` and redeploy. Every form goes back to Zapier.
 
 Keep Zap `331955426` on in both cases. It handles the other forms, and it receives a contact form lead if VertBuild refuses it or is down.
+
+If `/api/lead` itself fails, the browser posts the form to the Zap directly, so a broken route cannot lose a lead. If the first post did arrive, that can make a duplicate.
 
 **Check:** `npm run check:lead-route` runs every route case with faked requests.

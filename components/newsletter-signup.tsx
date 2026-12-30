@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input"
 import { Card } from "@/components/ui/card"
 import { Mail, CheckCircle } from "lucide-react"
 import { useToast } from "@/hooks/use-toast"
+import { sendLead } from "@/lib/send-lead"
 
 export default function NewsletterSignup() {
   const [email, setEmail] = useState("")
@@ -34,10 +35,7 @@ export default function NewsletterSignup() {
       formDataToSend.append("timestamp", new Date().toISOString())
       formDataToSend.append("page_url", window.location.href)
 
-      const response = await fetch("/api/lead", {
-        method: "POST",
-        body: formDataToSend,
-      })
+      const response = await sendLead(formDataToSend)
 
       if (response.ok) {
         setIsSubmitted(true)

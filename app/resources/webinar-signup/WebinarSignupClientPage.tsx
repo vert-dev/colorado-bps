@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Video, CheckCircle, ArrowLeft, Calendar, Clock, Users } from "lucide-react"
 import Link from "next/link"
+import { sendLead } from "@/lib/send-lead"
 
 export default function WebinarSignupClientPage() {
   const router = useRouter()
@@ -49,10 +50,7 @@ export default function WebinarSignupClientPage() {
       formDataToSend.append("form_type", "webinar_registration")
       formDataToSend.append("timestamp", new Date().toISOString())
 
-      const response = await fetch("/api/lead", {
-        method: "POST",
-        body: formDataToSend,
-      })
+      const response = await sendLead(formDataToSend)
 
       if (response.ok) {
         if (typeof window !== "undefined" && window.dataLayer) {
