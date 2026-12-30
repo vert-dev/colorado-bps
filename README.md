@@ -28,3 +28,27 @@ Continue building your app on:
 2. Deploy your chats from the v0 interface
 3. Changes are automatically pushed to this repository
 4. Vercel deploys the latest version from this repository
+
+## Lead form submissions
+
+Every form posts to `/api/lead` (`app/api/lead/route.ts`), never to an outside address. The route sends each submission to one place:
+
+| Submission | Switch off (default) | Switch on |
+|---|---|---|
+| Contact form (has a building count) | Zapier | VertBuild |
+| Every other form | Zapier | Zapier |
+
+The other forms stay on Zapier because VertBuild would create a HubSpot deal for them, and a new deal can start client emails the Zap never sends. See [vertbuild-monorepo#21351](https://github.com/vert-dev/vertbuild-monorepo/issues/21351).
+
+**Switch on:** set these in the Vercel project (Production), then redeploy.
+
+| Variable | Value |
+|---|---|
+| `LEAD_FORWARD_TARGET` | `vertbuild` |
+| `AUTOMATION_API_TOKEN` | VertBuild's automation token |
+
+**Undo:** remove `LEAD_FORWARD_TARGET` and redeploy. Every form goes back to Zapier.
+
+Keep Zap `331955426` on in both cases. It handles the other forms, and it receives a contact form lead if VertBuild refuses it or is down.
+
+**Check:** `npm run check:lead-route` runs every route case with faked requests.
